@@ -1,3 +1,3 @@
 
 ##DEPLOY LINK
- hostel-management-production-d560601f.up.railway.app
+ https://hostel-management-production-d560601f.up.railway.app/
