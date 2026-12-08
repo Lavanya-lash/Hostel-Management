@@ -22,4 +22,4 @@
 
 ##DEPLOY LINK
 
- https://hostel-management-production-d560601f.up.railway.app/
+ hostel-management-production-1e21f636.up.railway.app
