@@ -517,6 +517,19 @@ LinkedIn: [Lavanya](https://linkedin.com/in/Lavanya-lavanya/)
 <img width="1357" height="685" alt="1j" src="https://github.com/user-attachments/assets/ba5cd7b8-da74-4dca-a9ce-162690b04b96" />
 
 
+<img width="1356" height="678" alt="1k" src="https://github.com/user-attachments/assets/242a2fd3-6045-44f3-a2ed-8b9b21667fda" />
+
+<img width="1355" height="687" alt="1l" src="https://github.com/user-attachments/assets/a7ec150a-ee35-4368-86d4-9d73e5f63b68" />
+
+<img width="1361" height="680" alt="1m" src="https://github.com/user-attachments/assets/ec57275a-7483-4f13-885c-060ab4747bc1" />
+
+<img width="1333" height="672" alt="1n" src="https://github.com/user-attachments/assets/fa4d5fdf-5905-46e7-9fc3-58e66465391c" />
+
+<img width="1360" height="677" alt="1p" src="https://github.com/user-attachments/assets/65ac0893-8776-4229-a613-61391e1396aa" />
+
+
+
+
 
 
 ##DEPLOY LINK
