@@ -1,155 +1,250 @@
-HostelPro – Hostel Management System
-A full-stack Hostel Management System built with Java, Spring Boot, MySQL, HTML, CSS, Bootstrap, and JavaScript. The application provides a web interface for managing student records, tracking hostel fee payments, viewing dashboard summaries, and generating student reports.
-Project documentation note: This README is based on the source code in the uploaded hostelmanagement.zip archive (dated December 4, 2026). That archive contains the student-management, dashboard, and reports modules. It does not contain the later separate room-management module discussed during development. Update this README if you publish a newer source version with additional modules.
+# HostelPro – Hostel Management System
 
-Table of Contents
-- Project Overview
-- Features
-- Technology Stack
-- Application Modules
-- Student Data Fields
-- Validation Rules
-- REST API Documentation
-- Database Configuration
-- Project Structure
-- Run the Project Locally
-- Docker
-- Deployment
-- Example API Requests
-- Future Enhancements
-- Author
-Project Overview
-HostelPro helps simplify common hostel administration tasks through a browser-based application. Staff can maintain student information, update records, remove records, monitor fee collection, and generate reports.
+A full-stack **Hostel Management System** built using Java, Spring Boot, MySQL, HTML, CSS, Bootstrap, and JavaScript.
 
-The frontend communicates with a Spring Boot REST API. Student information is stored in a MySQL database using Spring Data JPA.
-Features
-1. Dashboard
-- Displays the total number of students.
+HostelPro provides a centralized web application for managing student records, hostel rooms, fee payments, dashboard summaries, and reports.
+
+## Table of Contents
+
+1. [Project Overview](#1-project-overview)
+2. [Features](#2-features)
+3. [Technology Stack](#3-technology-stack)
+4. [Application Modules](#4-application-modules)
+5. [Student Data Fields](#5-student-data-fields)
+6. [Validation Rules](#6-validation-rules)
+7. [REST API Documentation](#7-rest-api-documentation)
+8. [Database Configuration](#8-database-configuration)
+9. [Project Structure](#9-project-structure)
+10. [Run the Project Locally](#10-run-the-project-locally)
+11. [Docker](#11-docker)
+12. [Deployment](#12-deployment)
+13. [Example API Requests](#13-example-api-requests)
+14. [Future Enhancements](#14-future-enhancements)
+15. [Author](#15-author)
+
+---
+
+## 1. Project Overview
+
+HostelPro helps simplify common hostel administration tasks through a browser-based application.
+
+The system allows hostel administrators to:
+
+- Register and manage students.
+- Create and manage hostel rooms.
+- Monitor room occupancy and available beds.
+- Track hostel fee payments.
+- Calculate pending fees.
+- View dashboard statistics.
+- Generate student reports.
+
+The frontend communicates with a Spring Boot REST API. Student and hostel information is stored in a MySQL database using Spring Data JPA.
+
+## 2. Features
+
+### Dashboard
+- Displays total student count.
 - Displays total fees collected.
 - Displays pending fees.
-- Presents a fee/revenue chart using Chart.js.
+- Presents fee and revenue charts using Chart.js.
 - Shows recent student admissions.
-- Displays a live clock and date.
-2. Student Registration
-- Add a new student.
+- Displays live date and time.
+
+### Student Registration
+- Register new students.
 - Capture student name, room number, admission date, total fees, and fees paid.
-- Validate user input before sending it to the backend.
+- Validate input before submitting.
 - Display success and error notifications.
-3. Student Management
+
+### Student Management
 - View student records in a table.
-- Search/filter student records.
-- Open an existing student record for editing.
+- Search and filter student records.
+- Edit existing student details.
 - Update student information.
-- Delete an individual student after confirmation.
+- Delete individual student records.
 - Select multiple records for bulk deletion.
 - Export student data to CSV.
-4. Fee Tracking
+
+### Room Management
+- Create and manage hostel rooms.
+- Set room capacity.
+- View occupied and available beds.
+- Track room occupancy.
+- Identify FULL and AVAILABLE rooms.
+- Support automatic bed allocation where implemented.
+
+### Fee Tracking
 - Store total fees and fees paid.
-- Calculate pending fees.
+- Calculate pending fees automatically.
 - Display collected and pending fee summaries.
-- Generate a report for students whose pending fees exceed a specified amount.
-5. Reports
-The reports module supports:
+- Generate reports for students with pending fees above a specified amount.
+
+### Reports
 - Students with pending fees above a selected amount.
 - Students assigned to a particular room number.
-- Students admitted between two dates.
-- Displaying report results in the application.
-Technology Stack
-Layer	Technologies
-Frontend	HTML5, CSS3, JavaScript
-UI framework	Bootstrap 5.3.3
-Icons	Bootstrap Icons 1.11.1
-Charts	Chart.js
-Backend	Java 17, Spring Boot 4.2.0
-REST API	Spring Web MVC
-Persistence	Spring Data JPA, Hibernate
-Validation	Jakarta Bean Validation
-Database	MySQL
-Build tool	Maven
-Containerization	Docker
+- Students admitted between selected dates.
+- Display report results in the application.
 
+## 3. Technology Stack
 
-Application Modules
-Module	Main responsibility
-Dashboard (index.html)	Student count, fee summary, chart, recent admissions, date and clock
-Add Student (add.html)	Student registration and editing form
-Manage Students (manage.html)	Student table, search, edit, delete, bulk selection, CSV export
-Reports (reports.html)	Pending-fee, room-wise, and admission-date reports
+| Layer | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| UI Framework | Bootstrap 5.3.3 |
+| Icons | Bootstrap Icons |
+| Charts | Chart.js |
+| Backend | Java 17, Spring Boot |
+| REST API | Spring Web MVC |
+| Persistence | Spring Data JPA, Hibernate |
+| Validation | Jakarta Bean Validation |
+| Database | MySQL |
+| Build Tool | Maven |
+| Containerization | Docker |
+| Deployment | Railway |
 
+## 4. Application Modules
 
-The shared frontend JavaScript is located at:
-src/main/resources/static/js/app.js
-The frontend uses the REST API base path:
+| Module | Main Responsibility |
+|---|---|
+| Dashboard (`index.html`) | Student statistics, fee summary, charts, recent admissions |
+| Add Student (`add.html`) | Student registration and editing |
+| Manage Students (`manage.html`) | Student table, search, edit, delete, CSV export |
+| Room Management (`rooms.html`) | Room creation, capacity, occupancy, bed availability |
+| Reports (`reports.html`) | Pending-fee, room-wise, and admission-date reports |
+
+Shared frontend JavaScript:
+
+`src/main/resources/static/js/app.js`
+
+Student API base path:
+
+```javascript
 const API = '/api/v1/hostel-students';
-Student Data Fields
-Field	Description
-studentId	Student's generated ID
-studentName	Student's name
-roomNumber	Assigned room number
-admissionDate	Date of admission
-feesPaid	Amount already paid
-totalFees	Total hostel fee
-pendingFees	Remaining fee amount
+```
 
+## 5. Student Data Fields
 
-Pending Fee Calculation
+| Field | Description |
+|---|---|
+| studentId | Automatically generated student ID |
+| studentName | Student's name |
+| roomNumber | Assigned room number |
+| admissionDate | Date of admission |
+| feesPaid | Amount already paid |
+| totalFees | Total hostel fee |
+| pendingFees | Remaining fee amount |
+
+### Pending Fee Calculation
+
+```text
 Pending Fees = Total Fees - Fees Paid
-The backend service calculates the pending fee amount when student records are created or updated.
-Validation Rules
-The application applies validation in the frontend and backend.
-Field	Validation
-Student name	Required; letters and spaces only in the frontend
-Room number	Required; format must match A-101
-Admission date	Required
-Fees paid	Required; cannot be negative
-Total fees	Required; cannot be negative
-Fee relationship	Fees paid cannot be greater than total fees
+```
 
+The backend service calculates pending fees when student records are created or updated.
 
-Backend Validation Annotations
-The HostelStudentDTO uses Jakarta Bean Validation annotations:
-- @NotBlank – student name and room number cannot be blank.
-- @Pattern – room number must match ^[A-Z]-[0-9]{3}$.
-- @NotNull – admission date and fee values are required.
-- DecimalMin("0.0") – fee amounts cannot be negative.
+## 6. Validation Rules
+
+The application applies validation in both the frontend and backend.
+
+| Field | Validation |
+|---|---|
+| Student Name | Required; letters and spaces only |
+| Room Number | Required; format must match A-101 |
+| Admission Date | Required |
+| Fees Paid | Required; cannot be negative |
+| Total Fees | Required; cannot be negative |
+| Fee Relationship | Fees paid cannot exceed total fees |
+
+### Backend Validation Annotations
+
+The `HostelStudentDTO` uses Jakarta Bean Validation annotations:
+
+- `@NotBlank` – prevents blank student names and room numbers.
+- `@Pattern` – validates room numbers.
+- `@NotNull` – ensures required values are provided.
+- `@DecimalMin("0.0")` – prevents negative fee amounts.
+
 Example room number format:
+
+```text
 A-101
 B-205
 C-302
-REST API Documentation
-Base URL
+```
+
+Room number validation pattern:
+
+```regex
+^[A-Z]-[0-9]{3}$
+```
+
+## 7. REST API Documentation
+
+### Student API
+
+Base URL:
+
+```text
 /api/v1/hostel-students
-Student CRUD Endpoints
-HTTP Method	Endpoint	Description
-POST	/api/v1/hostel-students	Add a student
-GET	/api/v1/hostel-students?page=0&size=5	Get a page of students
-GET	/api/v1/hostel-students/{id}	Get one student by ID
-PUT	/api/v1/hostel-students/{id}	Update a student
-DELETE	/api/v1/hostel-students/{id}	Delete a student
+```
 
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/v1/hostel-students` | Add a student |
+| GET | `/api/v1/hostel-students?page=0&size=5` | Get paginated students |
+| GET | `/api/v1/hostel-students/{id}` | Get one student |
+| PUT | `/api/v1/hostel-students/{id}` | Update a student |
+| DELETE | `/api/v1/hostel-students/{id}` | Delete a student |
 
-The list endpoint uses pagination. Its default values are page=0 and size=5.
-Report Endpoints
-HTTP Method	Endpoint	Query parameters	Description
-GET	/api/v1/hostel-students/reports/pending-fees	amount	Students whose pending fees are above the supplied amount
-GET	/api/v1/hostel-students/reports/room	roomNo	Students in the specified room
-GET	/api/v1/hostel-students/reports/admissions	start, end	Students admitted within a date range
+The list endpoint uses pagination. Default values are `page=0` and `size=5`.
 
+### Report Endpoints
 
-Admission dates use the YYYY-MM-DD format. The API rejects a date range when the start date is after the end date.
-Database Configuration
-The project uses MySQL. Database connection values are read from environment variables.
-1. Create the database
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/v1/hostel-students/reports/pending-fees?amount=5000` | Students with pending fees above the supplied amount |
+| GET | `/api/v1/hostel-students/reports/room?roomNo=A-101` | Students assigned to a room |
+| GET | `/api/v1/hostel-students/reports/admissions?start=2026-01-01&end=2026-12-31` | Students admitted within a date range |
+
+Admission dates use the `YYYY-MM-DD` format.
+
+The API rejects a date range when the start date is after the end date.
+
+### Room API
+
+Room management uses the following base path:
+
+```text
+/api/v1/rooms
+```
+
+Refer to the room controller for the exact supported room endpoints.
+
+## 8. Database Configuration
+
+The project uses MySQL to store student and hostel information.
+
+### Step 1: Create the database
+
+```sql
 CREATE DATABASE hostelmanagement;
-2. Configure environment variables
-Set the following values in your local environment or deployment platform:
+```
+
+### Step 2: Configure environment variables
+
+```text
 DB_HOST=localhost
 DB_PORT=3306
 DB_NAME=hostelmanagement
 DB_USERNAME=your_mysql_username
 DB_PASSWORD=your_mysql_password
-3. Application configuration
-The project's application.properties uses the environment variables:
+```
+
+### Step 3: Application configuration
+
+The `application.properties` file uses environment variables:
+
+```properties
 spring.datasource.url=jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}
 spring.datasource.username=${DB_USERNAME}
 spring.datasource.password=${DB_PASSWORD}
@@ -159,8 +254,13 @@ spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 
 server.port=${PORT:8080}
-Security: Do not place real database passwords in source code or commit them to GitHub. Configure secrets as environment variables.
-Project Structure
+```
+
+**Security:** Never place real database passwords or secret credentials in source code or commit them to GitHub. Configure secrets using environment variables.
+
+## 9. Project Structure
+
+```text
 hostelmanagement/
 │
 ├── src/
@@ -168,31 +268,24 @@ hostelmanagement/
 │   │   ├── java/
 │   │   │   └── com/hostelmanagement/
 │   │   │       ├── controller/
-│   │   │       │   └── HostelStudentController.java
 │   │   │       ├── dto/
-│   │   │       │   └── HostelStudentDTO.java
 │   │   │       ├── exception/
-│   │   │       │   ├── BusinessException.java
-│   │   │       │   ├── GlobalExceptionHandler.java
-│   │   │       │   └── NotFoundException.java
 │   │   │       ├── model/
-│   │   │       │   └── HostelStudent.java
 │   │   │       ├── repository/
-│   │   │       │   └── HostelRepository.java
 │   │   │       ├── service/
-│   │   │       │   ├── HostelService.java
-│   │   │       │   └── HostelServiceImpl.java
 │   │   │       └── HostelmanagementApplication.java
 │   │   │
 │   │   └── resources/
 │   │       ├── static/
 │   │       │   ├── css/
-│   │       │       ├── js/
-│   │       │       │   └── app.js
-│   │       │       ├── index.html
-│   │       │       ├── add.html
-│   │       │       ├── manage.html
-│   │       │       └── reports.html
+│   │       │   ├── js/
+│   │       │   ├── images/
+│   │       │   ├── index.html
+│   │       │   ├── add.html
+│   │       │   ├── manage.html
+│   │       │   ├── rooms.html
+│   │       │   └── reports.html
+│   │       │
 │   │       └── application.properties
 │   │
 │   └── test/
@@ -201,36 +294,78 @@ hostelmanagement/
 ├── mvnw
 ├── mvnw.cmd
 ├── pom.xml
-└── Dockerfile
-Run the Project Locally
-Prerequisites
-Install:
+├── Dockerfile
+└── README.md
+```
+
+This is a representative structure. Keep the actual package and file names from your source code.
+
+## 10. Run the Project Locally
+
+### Prerequisites
+
 - Java Development Kit (JDK) 17
 - MySQL Server
 - Git
-- An IDE such as IntelliJ IDEA, Eclipse, or VS Code
+- IDE such as IntelliJ IDEA, Eclipse, or VS Code
+
 Maven does not need to be installed separately because the project includes Maven Wrapper scripts.
-Step 1: Clone the repository
+
+### Step 1: Clone the repository
+
+```bash
 git clone https://github.com/Lavanya-lash/SpringBoot-Project.git
-Step 2: Open the project folder
+```
+
+### Step 2: Open the project folder
+
+```bash
 cd SpringBoot-Project
-Step 3: Create the MySQL database
+```
+
+### Step 3: Create the MySQL database
+
+```sql
 CREATE DATABASE hostelmanagement;
-Step 4: Configure database environment variables
-Set DB_HOST, DB_PORT, DB_NAME, DB_USERNAME, and DB_PASSWORD before starting the application.
-Step 5: Start the application
+```
+
+### Step 4: Configure environment variables
+
+Set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, and `DB_PASSWORD` before starting the application.
+
+### Step 5: Start the application
+
 Windows PowerShell:
+
+```powershell
 .\mvnw.cmd spring-boot:run
+```
+
 Linux / macOS:
+
+```bash
 ./mvnw spring-boot:run
-Step 6: Open the application
+```
+
+### Step 6: Open the application
+
+```text
 http://localhost:8080/index.html
-Docker
+```
+
+## 11. Docker
+
 A Dockerfile is included in the project.
-Build the image
-Run this command from the project root:
+
+### Build the Docker image
+
+```bash
 docker build -t hostelpro .
-Run the container
+```
+
+### Run the Docker container
+
+```bash
 docker run -p 8080:8080 \
   -e DB_HOST=host.docker.internal \
   -e DB_PORT=3306 \
@@ -238,29 +373,53 @@ docker run -p 8080:8080 \
   -e DB_USERNAME=your_mysql_username \
   -e DB_PASSWORD=your_mysql_password \
   hostelpro
-Replace the database username and password with your own values. The MySQL server must be reachable from the container.
-Deployment
-The application is designed to use the hosting platform's PORT environment variable.
+```
 
-For deployment:
+Replace the database username and password with your own values.
+
+The MySQL server must be reachable from the container.
+
+## 12. Deployment
+
+The application is designed to use the hosting platform's `PORT` environment variable.
+
+The deployment process:
+
 1. Push the project to GitHub.
-2. Create a web service in your hosting platform and connect the repository.
-3. Configure the MySQL database.
-4. Add the database environment variables:
-   - DB_HOST
-   - DB_PORT
-   - DB_NAME
-   - DB_USERNAME
-   - DB_PASSWORD
-5. Deploy the application.
-6. Open the generated application URL and test the dashboard, student operations, and reports.
+2. Create a web service on Railway.
+3. Connect the GitHub repository.
+4. Configure the MySQL database.
+5. Add the required database environment variables.
+6. Deploy the application.
+7. Open the generated application URL and test the modules.
+
+Required environment variables:
+
+- `DB_HOST`
+- `DB_PORT`
+- `DB_NAME`
+- `DB_USERNAME`
+- `DB_PASSWORD`
+
 Never publish database credentials, access tokens, or other secrets in the repository.
-Example API Requests
-Add a student
-Request
-POST /api/v1/hostel-students
-Content-Type: application/json
-JSON body
+
+## 13. Example API Requests
+
+### Add a student
+
+**Method:** POST
+
+**Endpoint:**
+
+```text
+/api/v1/hostel-students
+```
+
+**Content-Type:** `application/json`
+
+Request body:
+
+```json
 {
   "studentName": "Ananya Rao",
   "roomNumber": "A-101",
@@ -268,31 +427,75 @@ JSON body
   "feesPaid": 5000,
   "totalFees": 15000
 }
-Get students
+```
+
+### Get students
+
+```http
 GET /api/v1/hostel-students?page=0&size=5
-Get a student by ID
+```
+
+### Get a student by ID
+
+```http
 GET /api/v1/hostel-students/1
-Update a student
+```
+
+### Update a student
+
+```http
 PUT /api/v1/hostel-students/1
-Content-Type: application/json
+```
+
 Send the updated student fields as a JSON request body.
-Delete a student
+
+### Delete a student
+
+```http
 DELETE /api/v1/hostel-students/1
-Get students by room
+```
+
+### Get students by room
+
+```http
 GET /api/v1/hostel-students/reports/room?roomNo=A-101
-Get pending-fee report
+```
+
+### Get pending-fee report
+
+```http
 GET /api/v1/hostel-students/reports/pending-fees?amount=5000
-Get admissions within a date range
+```
+
+### Get admissions within a date range
+
+```http
 GET /api/v1/hostel-students/reports/admissions?start=2026-01-01&end=2026-12-31
-Future Enhancements
-Possible improvements for future versions include:
-- Separate boys' and girls' hostel administration.
-- Dedicated room creation and room-occupancy management.
-- Automatic bed allocation and room availability tracking.
+```
+
+## 14. Future Enhancements
+
+Possible improvements for future versions:
+
+- Online fee payment integration.
 - Fee receipt generation and payment history.
 - Student attendance management.
 - Role-based login for administrators and wardens.
-- PDF report downloads.
+- Email and SMS notifications.
+- Advanced analytics and reporting.
+
+## 15. Author
+
+**Lavanya**  
+Computer Science and Engineering Student
+
+GitHub: [Lavanya-lash](https://github.com/Lavanya-lash)
+
+LinkedIn: [Lavanya](https://linkedin.com/in/Lavanya-lavanya/)
+
+---
+
+**HostelPro – Simplifying Hostel Administration.**
 
 
 <img width="1365" height="687" alt="1a" src="https://github.com/user-attachments/assets/9cacf13f-99b6-4642-9446-dac030bb84e1" />
